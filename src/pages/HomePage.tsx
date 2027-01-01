@@ -109,13 +109,6 @@ export default function HomePage() {
           title="What clients notice first"
           items={[
             {
-              quote: "Our new Stratos site bumped lead inquiries up by 40% in the first quarter.",
-              name: "Ethan Foster",
-              role: "Founder",
-              imageSrc: "https://img.b2bpic.net/free-photo/portrait-stylish-blond-bearded-male-dressed-suit-grey-background_613910-11907.jpg",
-              imageAlt: "Portrait of stylish blond bearded male dressed in a suit over grey background."
-            },
-            {
               quote: "Clean code, fast turnaround, and zero fluff during the whole build.",
               name: "Holly Fletcher",
               role: "CTO",
