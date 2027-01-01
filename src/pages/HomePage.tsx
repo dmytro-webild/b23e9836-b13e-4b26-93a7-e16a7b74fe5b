@@ -111,30 +111,22 @@ export default function HomePage() {
             {
               quote: "Clean code, fast turnaround, and zero fluff during the whole build.",
               name: "Holly Fletcher",
-              role: "CTO",
-              imageSrc: "https://img.b2bpic.net/free-photo/modern-businesswoman-calling_23-2147707170.jpg",
-              imageAlt: "Modern businesswoman calling"
+              role: "CTO"
             },
             {
               quote: "Sharp, modern, and finally matches the level of work we actually do.",
               name: "Daniel Hughes",
-              role: "Creative lead",
-              imageSrc: "https://img.b2bpic.net/free-photo/headshot-handsome-young-bearded-student-black-hat-smiling-joyfully-listening-music-with-earphones_273609-1961.jpg",
-              imageAlt: "Headshot of handsome young bearded student in black hat smiling joyfully, listening music with earphones"
+              role: "Creative lead"
             },
             {
               quote: "They took a messy brief and turned it into a site that just makes sense.",
               name: "Hannah Ramirez",
-              role: "Director",
-              imageSrc: "https://img.b2bpic.net/free-photo/beautiful-young-woman-posing-grey-wall-holding-tablet-hands_176420-7117.jpg",
-              imageAlt: "Beautiful young woman posing over grey wall and holding tablet in hands"
+              role: "Director"
             },
             {
               quote: "Easily the smoothest web project we have run. We will be back for the next one.",
               name: "Kevin Walsh",
-              role: "Operations manager",
-              imageSrc: "https://img.b2bpic.net/free-photo/pensive-businessman-dressed-elegant-suit-looking-away-correct-his-glasses-while-standing-outdoors-against-skyscraper-background_613910-4080.jpg",
-              imageAlt: "Pensive businessman dressed in an elegant suit looking away and correct his glasses while standing outdoors against skyscraper background."
+              role: "Operations manager"
             }
           ]}
         />
