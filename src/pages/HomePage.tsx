@@ -220,7 +220,7 @@ export default function HomePage() {
           sendingText="Sending..."
           errorText="Not sent, please try again"
           address=""
-          phone=""
+          phone="725-243-8077"
           email=""
           hours={[]}
           askTime={false}

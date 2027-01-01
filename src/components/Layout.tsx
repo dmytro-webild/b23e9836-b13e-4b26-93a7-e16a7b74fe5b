@@ -31,8 +31,8 @@ export default function Layout() {
             }
           ]}
           contact={{
-            text: "Email us",
-            href: "#contact-visit-bento-cells"
+            text: "725-243-8077",
+            href: "tel:7252438077"
           }}
           logoSrc="https://storage.googleapis.com/webild/generated/logos/b23e9836-b13e-4b26-93a7-e16a7b74fe5b-1798789924068.svg"
         />
@@ -51,6 +51,10 @@ export default function Layout() {
             {
               text: "Contact",
               href: "#contact-visit-bento-cells"
+            },
+            {
+              text: "725-243-8077",
+              href: "tel:7252438077"
             },
             {
               text: "Privacy policy",
