@@ -136,8 +136,6 @@ export default function HomePage() {
         <MetricsPhotoGrow
           tag="05 / Track record"
           title="By the numbers"
-          imageSrc="https://img.b2bpic.net/free-photo/tablet-smartphone-with-notebook-grey-table_23-2148036942.jpg"
-          imageAlt="Tablet and smartphone with notebook on grey table"
           items={[
             {
               value: 120,
