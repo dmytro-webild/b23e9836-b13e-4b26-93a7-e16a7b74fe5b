@@ -1,14 +1,13 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
+import { useCallback, useEffect, useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import useEmblaCarousel from "embla-carousel-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { useImageReady, useKitMotion, usePreloadImages } from "@/components/kit/kitMotion";
-import { MotionMedia } from "@/components/kit/Media";
+import { useKitMotion } from "@/components/kit/kitMotion";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-type Review = { quote: string; name: string; role?: string; imageSrc: string; imageAlt?: string };
+type Review = { quote: string; name: string; role?: string };
 
 type TestimonialPortraitQuoteProps = {
   label?: string;
@@ -18,12 +17,10 @@ type TestimonialPortraitQuoteProps = {
   className?: string;
 };
 
-const px = (id: number) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=800`;
-
 const DEFAULT_ITEMS: Review[] = [
-  { quote: "Ostra found the idea at the heart of our product and gave it a calm, distinctive voice. Every screen now feels considered and easy to use.", name: "Mara Voss", role: "Founder, Halden", imageSrc: px(3851165), imageAlt: "Portrait of Mara Voss" },
-  { quote: "They listened for weeks before drawing a single line. The identity they made still feels right three years and two new cafes later.", name: "Jonas Reid", role: "Owner, Marlo Coffee", imageSrc: px(8327756), imageAlt: "Portrait of Jonas Reid" },
-  { quote: "Our new site finally shows the work the way we see it. Enquiries doubled in the first season and the team loves updating it.", name: "Sanne Bakker", role: "Partner, Vinter Architects", imageSrc: px(14055666), imageAlt: "Portrait of Sanne Bakker" },
+  { quote: "Ostra found the idea at the heart of our product and gave it a calm, distinctive voice. Every screen now feels considered and easy to use.", name: "Mara Voss", role: "Founder, Halden" },
+  { quote: "They listened for weeks before drawing a single line. The identity they made still feels right three years and two new cafes later.", name: "Jonas Reid", role: "Owner, Marlo Coffee" },
+  { quote: "Our new site finally shows the work the way we see it. Enquiries doubled in the first season and the team loves updating it.", name: "Sanne Bakker", role: "Partner, Vinter Architects" },
 ];
 
 const Arrow = ({ flip }: { flip?: boolean }) => (
@@ -42,12 +39,7 @@ export default function TestimonialPortraitQuote({
   const reduce = useReducedMotion();
   const kit = useKitMotion();
   const [emblaRef, emblaApi] = useEmblaCarousel({ align: "start", loop: items.length > 1, duration: 30 });
-  const sectionRef = useRef<HTMLElement>(null);
-  usePreloadImages(sectionRef, "150%");
   const [current, setCurrent] = useState(0);
-  const portraitRef = useRef<HTMLDivElement>(null);
-  const portraitInView = useInView(portraitRef, { once: true, amount: 0.3 });
-  const portraitReady = useImageReady(portraitRef, portraitInView);
 
   const sync = useCallback(() => {
     if (emblaApi) setCurrent(emblaApi.selectedScrollSnap());
@@ -62,23 +54,15 @@ export default function TestimonialPortraitQuote({
     };
   }, [emblaApi, sync]);
 
-  useEffect(() => {
-    items.forEach((item) => {
-      const img = new Image();
-      img.src = item.imageSrc;
-    });
-  }, [items]);
-
   const words = title.trim().split(/\s+/).filter(Boolean);
   const steps = Math.max(1, label.length);
   const typed = steps * 0.02;
-  const active = items[current] ?? items[0];
   const pad = (n: number) => String(n).padStart(2, "0");
 
   if (!items.length) return null;
 
   return (
-    <section ref={sectionRef} aria-label={ariaLabel ?? "Testimonials"} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
+    <section aria-label={ariaLabel ?? "Testimonials"} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
       <div className="kit-glass mx-auto flex w-[var(--container)] flex-col p-[1.375rem] lg:p-[clamp(2rem,3.5vw,3.5rem)]">
         {label && (
           <div className="flex items-center gap-[14px] font-mono text-[length:var(--text-label)] uppercase leading-[1.5]">
@@ -112,39 +96,8 @@ export default function TestimonialPortraitQuote({
           </h2>
         )}
 
-        <div className="mt-[clamp(1.5rem,3vw,3rem)] grid grid-cols-1 gap-[1.5rem] lg:grid-cols-[clamp(12rem,19.5vw,17.5rem)_minmax(0,1fr)] lg:gap-[clamp(3rem,6vw,6rem)]">
-
-          <motion.div ref={portraitRef} initial="hidden" animate={portraitInView && portraitReady ? "shown" : "hidden"} className="w-[clamp(8.75rem,36vw,12rem)] lg:order-1 lg:w-full">
-            <motion.div
-              variants={reduce ? undefined : { hidden: { clipPath: "inset(100% 0 0 0)" }, shown: { clipPath: "inset(0% 0 0 0)" } }}
-              transition={{ duration: kit.slow, ease: kit.ease }}
-              className="relative aspect-square w-full overflow-hidden"
-            >
-            <AnimatePresence initial={false}>
-              <motion.div
-                key={current}
-                initial={reduce ? false : { clipPath: "inset(100% 0 0 0)" }}
-                animate={{ clipPath: "inset(0% 0 0 0)" }}
-                exit={{ opacity: 1, transition: { duration: kit.slow } }}
-                transition={{ duration: kit.slow, ease: kit.ease }}
-                className="absolute inset-0"
-              >
-                <MotionMedia
-                  src={active.imageSrc}
-                  alt={active.imageAlt ?? active.name}
-                  loading="eager"
-                  decoding="async"
-                  initial={reduce ? false : { scale: 1.08 }}
-                  animate={{ scale: 1 }}
-                  transition={{ duration: kit.slow, ease: kit.ease }}
-                  className="size-full object-cover"
-                />
-              </motion.div>
-            </AnimatePresence>
-            </motion.div>
-          </motion.div>
-
-          <div ref={emblaRef} className="min-w-0 cursor-grab overflow-hidden active:cursor-grabbing lg:order-3">
+        <div className="mt-[clamp(1.5rem,3vw,3rem)] max-w-[54rem]">
+          <div ref={emblaRef} className="min-w-0 cursor-grab overflow-hidden active:cursor-grabbing">
             <div className="flex">
               {items.map((item, index) => {
                 const on = index === current;
